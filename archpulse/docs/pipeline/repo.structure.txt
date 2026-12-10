@@ -1,0 +1,9 @@
+archpulse/
+  src/
+    domain/    pure parsers, alerts, charts
+    adapters/  /proc, /sys, systemctl, journalctl, checkupdates
+    services/  collector
+    ui/        Ink tabs
+    cli.ts
+  tests/fixtures/
+  docs/pipeline/
