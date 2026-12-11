@@ -1,0 +1,66 @@
+{
+  "problem": "An Arch laptop user needs one live view of system health because the information is scattered across many commands, so the app collects it continuously and highlights what needs attention.",
+  "core_journey": [
+    "Run archpulse in a terminal",
+    "Glance at live CPU, memory, disk, temperature, network, battery and alerts",
+    "Open a panel to see top processes, failed services, pending updates or journal errors"
+  ],
+  "personas": [
+    {
+      "id": "p1",
+      "role": "Arch laptop user",
+      "skill_level": "beginner to intermediate",
+      "moment": "when the laptop feels slow or hot, or as a side pane while working"
+    }
+  ],
+  "deployment": "cli",
+  "model_backed": false,
+  "deterministic": [
+    "parsing /proc and /sys",
+    "rates and percentages from counter differences",
+    "alert thresholds",
+    "parsing systemctl, journalctl and checkupdates output"
+  ],
+  "model": [],
+  "hard_limits": [
+    {
+      "text": "Read-only: never changes services, packages or files, and never asks for sudo",
+      "level": "hard"
+    },
+    {
+      "text": "A missing sensor or tool disables only its own panel",
+      "level": "hard"
+    },
+    {
+      "text": "Checking updates never touches the system package database",
+      "level": "hard"
+    },
+    {
+      "text": "Runs on Arch Linux with systemd",
+      "level": "hard"
+    },
+    {
+      "text": "Uses under 3% of one CPU core while idle on screen",
+      "level": "soft"
+    },
+    {
+      "text": "Works offline except the update check",
+      "level": "soft"
+    }
+  ],
+  "signals": {
+    "heavy_interactivity": true,
+    "realtime_required": true,
+    "offline_first": true,
+    "visual_polish": "high",
+    "multi_user": false,
+    "needs_identity": false,
+    "seo_required": false,
+    "containers_allowed": false
+  },
+  "assumptions": [
+    "Laptop, so battery and charging state are shown",
+    "Update count comes from checkupdates (pacman-contrib); AUR is not included",
+    "Journal errors are limited to what the current user may read"
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "features": [
+    {
+      "id": "FEAT-001",
+      "name": "Live metrics",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "CPU, memory, disks, temperatures, network rates and battery",
+      "acceptance": "Fixture /proc and /sys files give exact values; a missing sensor shows as unavailable",
+      "touches_entity": [
+        "Sample"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "none"
+    },
+    {
+      "id": "FEAT-002",
+      "name": "Services and journal errors",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Failed systemd units and recent error-level log lines",
+      "acceptance": "Sample systemctl and journalctl output lists the right units and messages",
+      "touches_entity": [
+        "Unit",
+        "LogEntry"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-003",
+      "name": "Pending updates",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Count and list of repo updates",
+      "acceptance": "checkupdates exit codes map to updates, none, or unavailable",
+      "touches_entity": [
+        "Update"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-004",
+      "name": "Dashboard with tabs and charts",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Overview with history charts; tabs for services and logs",
+      "acceptance": "Number keys switch tabs; charts fit narrow terminals",
+      "touches_entity": [
+        "Sample"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "experimental"
+    },
+    {
+      "id": "FEAT-005",
+      "name": "Alerts",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Highlight high temperature, full disk, low battery, high memory and failed services",
+      "acceptance": "Each threshold raises one alert and clears when the value recovers",
+      "touches_entity": [
+        "Alert",
+        "Sample",
+        "Unit"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-006",
+      "name": "Top processes",
+      "priority": "P1",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Processes using the most CPU and memory",
+      "acceptance": "Fixture processes sort correctly",
+      "touches_entity": [
+        "Process"
+      ],
+      "touches_route": [
+        "CLI archpulse"
+      ],
+      "interactivity": "low"
+    }
+  ],
+  "indexable_pages": [],
+  "differentiators": [
+    {
+      "id": "DIFF-001",
+      "name": "Degrades panel by panel",
+      "why": "Laptops differ in sensors and tools",
+      "demonstrated_by": "Tests remove each source and the rest still renders"
+    },
+    {
+      "id": "DIFF-002",
+      "name": "Light on the machine",
+      "why": "A monitor must not be the load",
+      "demonstrated_by": "Measured CPU use while the dashboard runs"
+    }
+  ],
+  "cut": [
+    {
+      "name": "FEAT-AUTH",
+      "reason": "local tool"
+    },
+    {
+      "name": "FEAT-SEO",
+      "reason": "CLI tool"
+    },
+    {
+      "name": "Restarting services, installing updates",
+      "reason": "read-only"
+    },
+    {
+      "name": "GPU stats and AUR updates",
+      "reason": "not requested"
+    }
+  ]
+}

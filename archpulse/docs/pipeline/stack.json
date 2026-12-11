@@ -1,0 +1,35 @@
+{
+  "kind": "cli",
+  "backend": {
+    "language": "typescript",
+    "framework": "node-cli",
+    "orm": "none",
+    "port": null,
+    "api_prefix": "n/a",
+    "strip_prefix": false,
+    "health_path": "n/a",
+    "ready_path": "n/a"
+  },
+  "database": {
+    "engine": "none",
+    "dev": "none",
+    "migrations": "none"
+  },
+  "frontend": {
+    "framework": "ink",
+    "state": "context",
+    "styling": "ink",
+    "realtime": "polling"
+  },
+  "auth": {
+    "mode": "none"
+  },
+  "seo": {
+    "mode": "none"
+  },
+  "interactivity": "experimental",
+  "model_backed": false,
+  "containers": {
+    "enabled": false
+  }
+}

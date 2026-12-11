@@ -1,0 +1,312 @@
+{
+  "id_strategy": "natural keys; nothing persisted",
+  "entities": [
+    {
+      "name": "Sample",
+      "features": [
+        "FEAT-001",
+        "FEAT-004",
+        "FEAT-005"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "int",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "cpu_percent",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "mem_used",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "mem_total",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "disks",
+          "type": "json",
+          "nullable": true
+        },
+        {
+          "name": "temp_c",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "rx_per_s",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "tx_per_s",
+          "type": "float",
+          "nullable": true
+        },
+        {
+          "name": "battery_percent",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "battery_state",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Unit",
+      "features": [
+        "FEAT-002",
+        "FEAT-005"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "active",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "sub",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "LogEntry",
+      "features": [
+        "FEAT-002"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "int",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "unit",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Update",
+      "features": [
+        "FEAT-003"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "current",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "next",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Alert",
+      "features": [
+        "FEAT-005"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "level",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Process",
+      "features": [
+        "FEAT-006"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "int",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "cpu_percent",
+          "type": "float",
+          "nullable": false
+        },
+        {
+          "name": "rss",
+          "type": "int",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    }
+  ],
+  "state_machines": [],
+  "functions": [
+    {
+      "name": "parseCpu",
+      "signature": "(procStat: string) -> CpuTimes | null",
+      "features": [
+        "FEAT-001"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Aggregate cpu line."
+    },
+    {
+      "name": "cpuPercent",
+      "signature": "(prev: CpuTimes, next: CpuTimes) -> float | null",
+      "features": [
+        "FEAT-001"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Busy share of the difference; null on no elapsed time or counter reset."
+    },
+    {
+      "name": "parseMemory",
+      "signature": "(meminfo: string) -> {used,total} | null",
+      "features": [
+        "FEAT-001"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "used = MemTotal - MemAvailable."
+    },
+    {
+      "name": "netRates",
+      "signature": "(prev, next, seconds) -> {rx,tx} | null",
+      "features": [
+        "FEAT-001"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Excludes loopback and virtual interfaces; null on counter reset."
+    },
+    {
+      "name": "parseUnits",
+      "signature": "(systemctlJson: string) -> Unit[]",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Failed units."
+    },
+    {
+      "name": "parseJournal",
+      "signature": "(jsonLines: string) -> LogEntry[]",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Newest 50; message sanitised."
+    },
+    {
+      "name": "parseUpdates",
+      "signature": "(output: string, exitCode: int) -> UpdateState",
+      "features": [
+        "FEAT-003"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "0 = updates, 2 = none, anything else = unavailable."
+    },
+    {
+      "name": "alerts",
+      "signature": "(sample: Sample, units: Unit[]) -> Alert[]",
+      "features": [
+        "FEAT-005"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Temp >= 85 C, disk >= 90%, RAM >= 90%, battery <= 20% while discharging, any failed unit."
+    },
+    {
+      "name": "sparkline",
+      "signature": "(values: float[], width: int, max: float) -> string",
+      "features": [
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Never wider than width."
+    }
+  ]
+}

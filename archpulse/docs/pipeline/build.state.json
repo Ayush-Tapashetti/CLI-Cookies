@@ -1,0 +1,52 @@
+{
+  "project": "archpulse",
+  "pipeline_version": 2,
+  "dials": {},
+  "stages": {
+    "01": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T14:19:58.004Z",
+      "unverified": [],
+      "frozen_on": "2026-12-08"
+    },
+    "02": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T20:03:24.152Z",
+      "unverified": [],
+      "frozen_on": "2026-12-08"
+    },
+    "03": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T20:04:19.237Z",
+      "unverified": [],
+      "frozen_on": "2026-12-08"
+    },
+    "04": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T20:04:19.270Z",
+      "unverified": [],
+      "frozen_on": "2026-12-08"
+    },
+    "05a": {
+      "state": "frozen",
+      "frozen_on": "2026-12-08"
+    },
+    "05b": {
+      "state": "frozen",
+      "frozen_on": "2026-12-08"
+    },
+    "05c": {
+      "state": "frozen",
+      "frozen_on": "2026-12-08"
+    },
+    "06c": {
+      "state": "in_progress",
+      "notes": "dashboard built; lint and 14 tests pass, tmux checked; awaiting confirmation"
+    }
+  },
+  "history": []
+}
