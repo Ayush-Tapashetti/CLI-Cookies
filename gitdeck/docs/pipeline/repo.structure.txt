@@ -1,0 +1,10 @@
+gitdeck/
+  src/
+    domain/    pure parsers and rules
+    adapters/  git, gh, open (child processes)
+    services/  config, discovery, scan
+    ui/        Ink components
+    cli.tsx
+  tests/
+  scripts/
+  docs/pipeline/

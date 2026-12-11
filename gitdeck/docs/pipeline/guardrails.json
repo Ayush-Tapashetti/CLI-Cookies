@@ -1,0 +1,67 @@
+{
+  "problem": "A developer with many local repositories needs one view of their state because checking each by hand is slow and unfinished work gets forgotten, so the app scans chosen folders and shows branches, changes, commits, pull requests and CI status.",
+  "core_journey": [
+    "Add one or more folders to scan",
+    "Open gitdeck and see every repo's branch, changes, sync state, PRs and CI",
+    "Select a repo to see details and open it in the editor or browser"
+  ],
+  "personas": [
+    {
+      "id": "p1",
+      "role": "developer with many repos",
+      "skill_level": "beginner to intermediate",
+      "moment": "starting or ending a coding session"
+    }
+  ],
+  "deployment": "cli",
+  "model_backed": false,
+  "deterministic": [
+    "repository discovery",
+    "branch, dirty-file, ahead/behind and commit parsing",
+    "sorting and filtering",
+    "PR and CI status mapping from gh output",
+    "opening editor or browser safely"
+  ],
+  "model": [],
+  "hard_limits": [
+    {
+      "text": "Never changes a repository: no commit, checkout, fetch, pull or push",
+      "level": "hard"
+    },
+    {
+      "text": "Scanning a repo must not run code from its config or hooks",
+      "level": "hard"
+    },
+    {
+      "text": "Local data works offline and without gh",
+      "level": "hard"
+    },
+    {
+      "text": "Uses the existing gh login and never stores tokens",
+      "level": "hard"
+    },
+    {
+      "text": "Runs on Arch Linux",
+      "level": "hard"
+    },
+    {
+      "text": "First screen appears in under 1 s and rows fill in as scans finish; target 50 repos",
+      "level": "soft"
+    }
+  ],
+  "signals": {
+    "heavy_interactivity": true,
+    "realtime_required": true,
+    "offline_first": true,
+    "visual_polish": "high",
+    "multi_user": false,
+    "needs_identity": false,
+    "seo_required": false,
+    "containers_allowed": false
+  },
+  "assumptions": [
+    "Ahead/behind reflects the last fetch the user ran",
+    "Only GitHub remotes get PR and CI data",
+    "Quick actions in v1 are open in editor and open in browser only"
+  ]
+}
