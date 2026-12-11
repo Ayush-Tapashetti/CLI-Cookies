@@ -1,0 +1,410 @@
+{
+  "id_strategy": "stable hash of absolute path (repos); natural keys elsewhere",
+  "entities": [
+    {
+      "name": "ScanRoot",
+      "features": [
+        "FEAT-001"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "path",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "added_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Repository",
+      "features": [
+        "FEAT-001",
+        "FEAT-002",
+        "FEAT-003",
+        "FEAT-004",
+        "FEAT-005",
+        "FEAT-006",
+        "FEAT-007"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "scan_root_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "path",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "detached",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "staged",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "unstaged",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "untracked",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "conflicts",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "ahead",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "behind",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "remote_url",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "scan_error",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "scanned_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "ScanRoot",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "scan_root_id"
+          ],
+          "query": "drop repos when a folder is removed"
+        }
+      ]
+    },
+    {
+      "name": "Commit",
+      "features": [
+        "FEAT-002"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "repository_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "short_hash",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "author",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "committed_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Repository",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "PullRequest",
+      "features": [
+        "FEAT-004"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "repository_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "number",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "draft",
+          "type": "bool",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Repository",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "CiRun",
+      "features": [
+        "FEAT-004"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "repository_id",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "branch",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "url",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "to": "Repository",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    }
+  ],
+  "state_machines": [
+    {
+      "entity": "Repository",
+      "states": [
+        "pending",
+        "scanning",
+        "ready",
+        "failed"
+      ],
+      "initial": "pending",
+      "transitions": [
+        {
+          "from": "pending",
+          "event": "start",
+          "to": "scanning",
+          "guard": "a worker is free"
+        },
+        {
+          "from": "scanning",
+          "event": "success",
+          "to": "ready",
+          "guard": "git output parsed"
+        },
+        {
+          "from": "scanning",
+          "event": "error",
+          "to": "failed",
+          "guard": "git failed or timed out"
+        },
+        {
+          "from": "ready",
+          "event": "refresh",
+          "to": "scanning",
+          "guard": "timer or r key"
+        },
+        {
+          "from": "failed",
+          "event": "refresh",
+          "to": "scanning",
+          "guard": "timer or r key"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "parseStatus",
+      "signature": "(porcelainV2: string) -> LocalStatus",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [
+        "BadGitOutput"
+      ],
+      "doc": "Input is NUL-separated porcelain v2 with branch headers. ahead/behind are null without an upstream."
+    },
+    {
+      "name": "parseLog",
+      "signature": "(output: string) -> Commit[]",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "At most 10 commits; empty for a repo with no commits."
+    },
+    {
+      "name": "githubSlug",
+      "signature": "(remoteUrl: string) -> 'owner/name' | null",
+      "features": [
+        "FEAT-004",
+        "FEAT-005"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Only github.com over https or ssh."
+    },
+    {
+      "name": "ciState",
+      "signature": "(runs: GhRun[]) -> 'passing' | 'failing' | 'running' | 'none'",
+      "features": [
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Judge the newest run of each workflow on the current branch: any failure wins, then running."
+    },
+    {
+      "name": "attentionRank",
+      "signature": "(repo: Repository, ci: CiState) -> int",
+      "features": [
+        "FEAT-003"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "0 failing CI or scan error, 1 uncommitted or conflicts, 2 unpushed, 3 behind, 4 clean. Ties by name."
+    },
+    {
+      "name": "filterRepos",
+      "signature": "(repos, query: string, dirtyOnly: bool) -> repos",
+      "features": [
+        "FEAT-003"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Case-insensitive name match; dirty means any staged, unstaged, untracked or conflict."
+    },
+    {
+      "name": "sanitize",
+      "signature": "(text: string) -> string",
+      "features": [
+        "FEAT-002",
+        "FEAT-003",
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Strips control characters from commit subjects, branch names and PR titles before drawing."
+    },
+    {
+      "name": "transition",
+      "signature": "(state: ScanState, event: ScanEvent) -> ScanState",
+      "features": [
+        "FEAT-003"
+      ],
+      "deterministic": true,
+      "errors": [
+        "IllegalTransition"
+      ],
+      "doc": "Pure state machine."
+    }
+  ]
+}

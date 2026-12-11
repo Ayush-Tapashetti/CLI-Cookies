@@ -1,0 +1,56 @@
+{
+  "project": "gitdeck",
+  "pipeline_version": 2,
+  "dials": {},
+  "stages": {
+    "01": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T06:12:13.263Z",
+      "unverified": [],
+      "frozen_on": "2026-12-07"
+    },
+    "02": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T09:19:26.303Z",
+      "unverified": [],
+      "frozen_on": "2026-12-07"
+    },
+    "03": {
+      "state": "frozen",
+      "gate": "pass",
+      "gate_run": "2026-12-07T09:21:36.733Z",
+      "unverified": [],
+      "frozen_on": "2026-12-07"
+    },
+    "04": {
+      "gate": "pass",
+      "gate_run": "2026-12-07T09:24:28.688Z",
+      "unverified": [],
+      "state": "frozen",
+      "frozen_on": "2026-12-07"
+    },
+    "04b": {
+      "state": "frozen",
+      "frozen_on": "2026-12-07"
+    },
+    "05a": {
+      "state": "in_progress",
+      "notes": "core built; lint and 12 tests pass; awaiting confirmation"
+    },
+    "05b": {
+      "state": "in_progress",
+      "notes": "core built; lint and 12 tests pass; awaiting confirmation"
+    },
+    "05c": {
+      "state": "in_progress",
+      "notes": "core built; lint and 12 tests pass; awaiting confirmation"
+    },
+    "06c": {
+      "state": "in_progress",
+      "notes": "dashboard built; lint and 15 tests pass, tmux checked; awaiting confirmation"
+    }
+  },
+  "history": []
+}

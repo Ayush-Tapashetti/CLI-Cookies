@@ -1,0 +1,162 @@
+{
+  "features": [
+    {
+      "id": "FEAT-001",
+      "name": "Folder scanning",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Add or remove folders; find repos inside them",
+      "acceptance": "A fixture tree with 3 repos lists exactly 3; node_modules is skipped",
+      "touches_entity": [
+        "ScanRoot",
+        "Repository"
+      ],
+      "touches_route": [
+        "CLI gitdeck add",
+        "CLI gitdeck remove",
+        "CLI gitdeck roots"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-002",
+      "name": "Repository status",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Branch, changed files, ahead/behind, last commit and recent commits",
+      "acceptance": "Fixture repos report correct counts; no file inside the repo changes",
+      "touches_entity": [
+        "Repository",
+        "Commit"
+      ],
+      "touches_route": [
+        "CLI gitdeck"
+      ],
+      "interactivity": "none"
+    },
+    {
+      "id": "FEAT-003",
+      "name": "Keyboard dashboard with search, filter and smart sort",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Navigate repos, open details, search by name, show only dirty ones; repos needing attention come first; auto refresh and r",
+      "acceptance": "Keys move and filter the list; a repo with failing CI or changes sorts above a clean one",
+      "touches_entity": [
+        "Repository"
+      ],
+      "touches_route": [
+        "CLI gitdeck"
+      ],
+      "interactivity": "experimental"
+    },
+    {
+      "id": "FEAT-004",
+      "name": "Pull requests and CI status",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Open PRs and latest CI result per GitHub repo through gh",
+      "acceptance": "With gh missing or logged out the dashboard still works and says why",
+      "touches_entity": [
+        "Repository",
+        "PullRequest",
+        "CiRun"
+      ],
+      "touches_route": [
+        "CLI gitdeck"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-005",
+      "name": "Open in editor or browser",
+      "priority": "P0",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Open the selected repo or its PR",
+      "acceptance": "A repo path with spaces and symbols is passed as one argument",
+      "touches_entity": [
+        "Repository"
+      ],
+      "touches_route": [
+        "CLI gitdeck"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-006",
+      "name": "Stash and stale-branch view",
+      "priority": "P1",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Surface stashes and old branches",
+      "acceptance": "Counts match a fixture repo",
+      "touches_entity": [
+        "Repository"
+      ],
+      "touches_route": [
+        "CLI gitdeck"
+      ],
+      "interactivity": "low"
+    },
+    {
+      "id": "FEAT-007",
+      "name": "Plain and JSON output",
+      "priority": "P1",
+      "kind": "product",
+      "optional": false,
+      "persona": "p1",
+      "behaviour": "Print status for scripts",
+      "acceptance": "Output parses as JSON",
+      "touches_entity": [
+        "Repository"
+      ],
+      "touches_route": [
+        "CLI gitdeck --json"
+      ],
+      "interactivity": "none"
+    }
+  ],
+  "indexable_pages": [],
+  "differentiators": [
+    {
+      "id": "DIFF-001",
+      "name": "Safe scanning",
+      "why": "Repo config can make git run programs",
+      "demonstrated_by": "Test with a hostile repo config proves nothing runs"
+    },
+    {
+      "id": "DIFF-002",
+      "name": "Progressive concurrent scan",
+      "why": "50 repos must not block the first screen",
+      "demonstrated_by": "Timing test with 50 fixture repos"
+    }
+  ],
+  "cut": [
+    {
+      "name": "FEAT-AUTH",
+      "reason": "gh handles GitHub login"
+    },
+    {
+      "name": "FEAT-SEO",
+      "reason": "CLI tool"
+    },
+    {
+      "name": "Fetch, pull, push, branch switching",
+      "reason": "v1 is read-only"
+    },
+    {
+      "name": "GitLab",
+      "reason": "GitHub only"
+    }
+  ]
+}
