@@ -1,0 +1,15 @@
+import { check, exists, read, json, stack, finish } from './gate-lib.mjs';
+const s = stack(); const g = json('docs/pipeline/guardrails.json');
+const md = read('docs/pipeline/04-architecture.md'); const env = read('.env.example');
+check('stack.json parses', s !== null);
+check('backend language and framework set', s?.backend?.language && s?.backend?.framework);
+check('orm and database engine set', s?.backend?.orm && s?.database?.engine);
+check('interactivity resolved', ['conservative','expressive','experimental'].includes(s?.interactivity));
+check('auth mode set', ['none','jwt','session'].includes(s?.auth?.mode));
+check('api prefix and health paths recorded (n/a for CLI)', s?.backend?.api_prefix && s?.backend?.health_path && s?.backend?.ready_path);
+check('seo mode matches seo_required', g?.signals?.seo_required ? s.seo.mode !== 'none' : s?.seo?.mode === 'none');
+check('.env.example has SITE_URL and ALLOW_INDEXING=false', /^SITE_URL=/m.test(env) && /^ALLOW_INDEXING=false/m.test(env));
+check('repo.structure.txt exists', exists('docs/pipeline/repo.structure.txt'));
+check('containers section present', !s?.containers?.enabled || md.includes('## Containers'));
+check('decisions log present', md.includes('## Decisions log'));
+finish('04');
