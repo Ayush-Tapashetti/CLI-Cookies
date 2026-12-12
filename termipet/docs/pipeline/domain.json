@@ -1,0 +1,562 @@
+{
+  "id_strategy": "uuid",
+  "entities": [
+    {
+      "name": "Pet",
+      "features": [
+        "FEAT-002",
+        "FEAT-003",
+        "FEAT-006",
+        "FEAT-008",
+        "FEAT-010"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "species",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "health",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "xp",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "condition",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Event",
+      "features": [
+        "FEAT-001",
+        "FEAT-002",
+        "FEAT-004",
+        "FEAT-007",
+        "FEAT-009"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "pet_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Pet",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "pet_id",
+            "occurred_at"
+          ],
+          "query": "events for a day's stats and replay in order"
+        }
+      ]
+    },
+    {
+      "name": "Streak",
+      "features": [
+        "FEAT-004",
+        "FEAT-009"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "pet_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "current_days",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "best_days",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "last_commit_date",
+          "type": "date",
+          "nullable": true
+        }
+      ],
+      "relations": [
+        {
+          "to": "Pet",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "FocusSession",
+      "features": [
+        "FEAT-005"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "pet_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "phase",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "focus_minutes",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "break_minutes",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "phase_ends_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Pet",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "pet_id",
+            "started_at"
+          ],
+          "query": "find the latest session"
+        }
+      ]
+    },
+    {
+      "name": "Achievement",
+      "features": [
+        "FEAT-006"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "pet_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "unlocked_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Pet",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "Comment",
+      "features": [
+        "FEAT-007"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "pet_id",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [
+        {
+          "to": "Pet",
+          "kind": "many-to-one",
+          "on_delete": "cascade"
+        }
+      ],
+      "indexes": []
+    },
+    {
+      "name": "PetCard",
+      "features": [
+        "FEAT-010"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "species",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "level",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "exported_at",
+          "type": "timestamp",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    },
+    {
+      "name": "Skin",
+      "features": [
+        "FEAT-011"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "pk": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "frames",
+          "type": "json",
+          "nullable": false
+        }
+      ],
+      "relations": [],
+      "indexes": []
+    }
+  ],
+  "state_machines": [
+    {
+      "entity": "Pet",
+      "states": [
+        "awake",
+        "fainted"
+      ],
+      "initial": "awake",
+      "transitions": [
+        {
+          "from": "awake",
+          "event": "health_depleted",
+          "to": "fainted",
+          "guard": "health == 0"
+        },
+        {
+          "from": "fainted",
+          "event": "test_passed",
+          "to": "awake",
+          "guard": "health set to 30"
+        },
+        {
+          "from": "fainted",
+          "event": "commit",
+          "to": "awake",
+          "guard": "health set to 30"
+        }
+      ]
+    },
+    {
+      "entity": "FocusSession",
+      "states": [
+        "focusing",
+        "on_break",
+        "done",
+        "cancelled"
+      ],
+      "initial": "focusing",
+      "transitions": [
+        {
+          "from": "focusing",
+          "event": "timer_elapsed",
+          "to": "on_break",
+          "guard": "now >= phase_ends_at"
+        },
+        {
+          "from": "on_break",
+          "event": "timer_elapsed",
+          "to": "done",
+          "guard": "now >= phase_ends_at"
+        },
+        {
+          "from": "focusing",
+          "event": "cancel",
+          "to": "cancelled",
+          "guard": "user asked"
+        },
+        {
+          "from": "on_break",
+          "event": "cancel",
+          "to": "cancelled",
+          "guard": "user asked"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "classifyCommand",
+      "signature": "(command: string, exitCode: int) -> EventKind | null",
+      "features": [
+        "FEAT-001",
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Command text is inspected in memory and discarded. Exit 130 (Ctrl-C) gives null."
+    },
+    {
+      "name": "applyEvent",
+      "signature": "(pet: Pet, kind: EventKind, now: Timestamp) -> Pet",
+      "features": [
+        "FEAT-002",
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [
+        "UnknownEvent"
+      ],
+      "doc": "Health clamped 0..100. Fainted pets ignore everything except test_passed and commit."
+    },
+    {
+      "name": "applyAbsence",
+      "signature": "(pet: Pet, now: Timestamp) -> Pet",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [
+        "ClockWentBackwards"
+      ],
+      "doc": "Lose 5 health per full 24h since last_seen_at; may faint."
+    },
+    {
+      "name": "moodOf",
+      "signature": "(pet: Pet) -> 'happy' | 'okay' | 'sad' | 'fainted'",
+      "features": [
+        "FEAT-002",
+        "FEAT-003"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "happy >= 70, okay >= 35, sad >= 1, fainted at 0."
+    },
+    {
+      "name": "levelOf",
+      "signature": "(xp: int) -> int",
+      "features": [
+        "FEAT-002"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "1 + floor(xp / 100)."
+    },
+    {
+      "name": "updateStreak",
+      "signature": "(streak: Streak, commitDate: Date) -> Streak",
+      "features": [
+        "FEAT-004"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Same day unchanged, next day +1, gap resets to 1; local dates."
+    },
+    {
+      "name": "advanceFocus",
+      "signature": "(session: FocusSession, now: Timestamp) -> FocusSession",
+      "features": [
+        "FEAT-005"
+      ],
+      "deterministic": true,
+      "errors": [
+        "IllegalTransition"
+      ],
+      "doc": "Defaults 25 focus / 5 break."
+    },
+    {
+      "name": "breakNag",
+      "signature": "(activeSince: Timestamp, now: Timestamp) -> Nag | null",
+      "features": [
+        "FEAT-005"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Nag after 90 minutes of continuous activity, or between 00:00 and 05:00 local."
+    },
+    {
+      "name": "maskSecrets",
+      "signature": "(text: string) -> string",
+      "features": [
+        "FEAT-007"
+      ],
+      "deterministic": true,
+      "errors": [],
+      "doc": "Runs before any model call."
+    }
+  ],
+  "event_rules": [
+    {
+      "kind": "command_ok",
+      "health": 0,
+      "xp": 0
+    },
+    {
+      "kind": "command_failed",
+      "health": -2,
+      "xp": 0
+    },
+    {
+      "kind": "syntax_error",
+      "health": -4,
+      "xp": 0
+    },
+    {
+      "kind": "test_failed",
+      "health": -6,
+      "xp": 0
+    },
+    {
+      "kind": "test_passed",
+      "health": 8,
+      "xp": 10
+    },
+    {
+      "kind": "commit",
+      "health": 6,
+      "xp": 8
+    },
+    {
+      "kind": "force_push",
+      "health": -10,
+      "xp": 0
+    }
+  ]
+}
